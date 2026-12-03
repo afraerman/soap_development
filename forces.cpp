@@ -479,12 +479,13 @@ PositionVector Forces::allForces(Satellite& sat, const Time& time)
 			efs.push_back(ef);
 			double sc = SRPManager::getPhi0DistanceScaling();
 
-			forces += PositionVector({res.total_force[0], res.total_force[1], res.total_force[2]}) * bench.factor * ef * sc * 0.001 / sat.getMass();
+			forces += sat.getQuaternion() * PositionVector({res.total_force[0], res.total_force[1], res.total_force[2]}) * bench.factor * ef * sc * 0.001 / sat.getMass();
 
 			t_postprocessing_stop = std::chrono::steady_clock::now();
 
 			if (bench.write["postprocessing"])
 				t_postprocessing.push_back(std::chrono::duration<double, std::micro>(t_postprocessing_stop - t_postprocessing_start).count());
+			if (bench.extrapolate) bench.forces_calculated++;
 		}
 		else solarPressureForce(sat, time);
 	}

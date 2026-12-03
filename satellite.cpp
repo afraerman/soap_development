@@ -47,7 +47,7 @@ Satellite::Satellite(StateVector& p, const Matrix& inertia, double m, const std:
 	angular_momentum = PositionVector(std::vector<double>{0.0, 0.0, 0.0});
 	target = "none";
 	need_for_update = false;
-	max_reflections = 0;
+	max_reflections = -1;
 }
 
 StateVector Satellite::getState() const

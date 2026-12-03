@@ -1020,6 +1020,21 @@ int Input::read_json_file(const std::string& filename, Satellite* sat, Time* tim
 		bench.factor = 1.0 + bench_p["solar_factor"].asDouble();
 	}
 
+	if (bench_p.isMember("just_first_iteration") && !bench_p["just_first_iteration"].isNull())
+	{
+		bench.just_first_iteration = bench_p["just_first_iteration"].asBool();
+	}
+
+	if (bench_p.isMember("extrapolate") && !bench_p["extrapolate"].isNull())
+	{
+		bench.extrapolate = bench_p["extrapolate"].asBool();
+	}
+
+	if (bench_p.isMember("solar_angle_limit") && !bench_p["solar_angle_limit"].isNull())
+	{
+		bench.solar_angle_limit = bench_p["solar_angle_limit"].asDouble() * M_PI / 180.0;
+	}
+
 
 	/* ---------------------------------- SIMULATION ------------------------------------*/
 	auto simulation = data["simulation"];

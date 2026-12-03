@@ -220,6 +220,10 @@ void OrbitIntegrator::integrationMethod(Satellite& sat, Time& t, double t_final,
 	generateCMatrix();
 	
 	PositionVector initial_position = sat.getPosition();
+
+	if (bench.just_first_iteration)
+		bench.first_iteration = true;
+
 	initial_forces = Forces::allForces(sat, t);
 	
 	number_of_right_side_computations++;

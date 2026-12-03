@@ -52,6 +52,7 @@ public:
 	static SRPResult getResult();
 
 	static void setSrpCalculated(const int state);
+	static void decreaseSrpCalculated();
 	static int getSrpCalculated();
 
 	static void setHowOftenCalculate(const int);

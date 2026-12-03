@@ -410,7 +410,7 @@ void Integrator::integrate(std::string savefilename)
 				var_sat1 = *satellite;
 				var_time1 = *time;
 				from_the_start = true;
-				if (Forces::account_for_solar_pressure && !var_sat1.getHdfFile().empty())
+				if ((Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) && !var_sat1.getHdfFile().empty())
 				{
 					SRPManager::launchJob(var_sat1, var_time1);
 				}
@@ -460,6 +460,7 @@ void Integrator::integrate(std::string savefilename)
 			elapsed_time += h;
 			*satellite = var_sat2;
 			*time += h;
+			SRPManager::decreaseSrpCalculated();
 
 			Astrometry::rotationMatrices(*time);
 
@@ -519,7 +520,7 @@ void Integrator::integrate(std::string savefilename)
 			}
 			
 			if (elapsed_time + h > interval) h = interval - elapsed_time;
-			if (Forces::account_for_solar_pressure && !satellite->getHdfFile().empty())
+			if ((Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) && !satellite->getHdfFile().empty())
 			{
 				SRPManager::launchJob(*satellite, *time);
 			}
@@ -540,6 +541,7 @@ void Integrator::integrate(std::string savefilename)
 			// t += h;
 			elapsed_time += h;
 			*time += h;
+			SRPManager::decreaseSrpCalculated();
 
 			Astrometry::rotationMatrices(*time);
 			
@@ -636,9 +638,9 @@ void Integrator::integrate(std::string savefilename)
 			throw std::runtime_error("");
 		}
 		verdict << "time,";
-		if (Forces::account_for_solar_pressure) verdict << "ef,";
+		if (Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) verdict << "ef,";
 		if (bench.write["init"]) verdict << "T_init,";
-		if (bench.write["compute"]) verdict << "T_compute_,";
+		if (bench.write["compute"]) verdict << "T_compute,";
 		if (bench.write["postprocess"]) verdict << "T_postprocess,";
 		if (bench.write["non_sun"]) verdict << "T_non_sun,";
 		if (bench.write["right_side"]) verdict << "T_right,";
@@ -652,7 +654,7 @@ void Integrator::integrate(std::string savefilename)
 		for (int i = 0; i < (int)Forces::times.size(); i++)
 		{
 			verdict << Forces::times[i] << ",";
-			if (Forces::account_for_solar_pressure) verdict << Forces::efs[i] << ",";
+			if (Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) verdict << Forces::efs[i] << ",";
 			if (bench.write["init"])        verdict << SRPManager::t_init[i] << ",";
 			if (bench.write["compute"])     verdict << SRPManager::t_compute[i] << ",";
 			if (bench.write["postprocess"]) verdict << Forces::t_postprocessing[i] << ",";

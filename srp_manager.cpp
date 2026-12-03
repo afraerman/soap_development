@@ -112,9 +112,16 @@ void SRPManager::launchJob(Satellite& sat, const Time& time)
 {
 	if (srp_calculated)
 	{
-		srp_calculated--;
+		//srp_calculated--;
 		//forces += solar_pressure_force * 0.001 / sat.getMass(); // m/s^2 -> km/s^2
 		return;
+	}
+
+	if (bench.just_first_iteration)
+	{
+		if (!bench.first_iteration)
+			return;
+		bench.first_iteration = false;
 	}
 
 	srp_calculated = steps_to_calculate - 1;
@@ -146,7 +153,22 @@ void SRPManager::launchJob(Satellite& sat, const Time& time)
 	Quaternion quat = sat.getQuaternion().get_inverse();
 	s = quat * s;
 
-	if (sat.getMaxReflections() != 0)
+	if (bench.solar_angle_limit > 0.0)
+	{
+		if ( (bench.prev_direction[0] == 0.0 && bench.prev_direction[1] == 0.0 && bench.prev_direction[2] == 0.0) || 
+			(std::acos(s[0]*bench.prev_direction[0] + s[1]*bench.prev_direction[1] + s[2]*bench.prev_direction[2]) > bench.solar_angle_limit)) // критерий не пройден, надо пересчитывать
+		{
+			bench.prev_direction[0] = s[0];
+			bench.prev_direction[1] = s[1];
+			bench.prev_direction[2] = s[2];
+		}
+		else
+		{
+			return;
+		}
+	}
+
+	if (sat.getMaxReflections() >= 0)
 		max_reflections = sat.getMaxReflections();
 
 	launchAsync(s, max_reflections);
@@ -226,7 +248,7 @@ void SRPManager::workerLoop()
 
 			t_rotate_start = std::chrono::steady_clock::now();
 
-			if (bench.write["rotate"])
+			if (bench.rotate)
 			{
 				double gamma = std::atan2(-job.sy, job.sz);
 				srp_engine->dataset().setJointValue("SolarArrayGroup_L", gamma);
@@ -267,6 +289,12 @@ void SRPManager::workerLoop()
 void SRPManager::setSrpCalculated(const int state)
 {
 	srp_calculated = state;
+}
+
+void SRPManager::decreaseSrpCalculated()
+{
+	if (srp_calculated > 0)
+		srp_calculated--;
 }
 
 void SRPManager::setHowOftenCalculate(const int dur)
