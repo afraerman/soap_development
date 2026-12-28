@@ -446,6 +446,10 @@ PositionVector Forces::allForces(Satellite& sat, const Time& time)
 	t_right_start = std::chrono::steady_clock::now();
 
 	forces[0] = 0.0; forces[1] = 0.0; forces[2] = 0.0;
+
+	if (account_for_solar_pressure && !sat.getHdfFile().empty())
+		SRPManager::launchJob(sat, time);
+
 	t_non_sun_start = std::chrono::steady_clock::now();
 	if (account_for_earth_gravity)
 	{

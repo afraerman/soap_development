@@ -133,7 +133,7 @@ include(FetchContent)
 set(SM3D_ENABLE_CUDA ON CACHE BOOL "" FORCE)
 FetchContent_Declare(SRP
     GIT_REPOSITORY https://github.com/paulzap/Real-Time-Solar-Radiation-Pressure-Modeling.git
-    GIT_TAG        main
+    GIT_TAG        v1.2.2
     GIT_SHALLOW    TRUE
     PATCH_COMMAND
         ${CMAKE_COMMAND} -E echo "Patching SRP CMakeLists.txt (disable CUDA separable compilation)"

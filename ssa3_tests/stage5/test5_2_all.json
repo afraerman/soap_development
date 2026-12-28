@@ -1,0 +1,28 @@
+{
+	"filenames":
+	[
+		"../ssa3_tests/stage5/test5_2_O1_L2_12.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_16.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_2.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_24.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_3.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_32.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_4.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_48.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_6.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_64.json",
+		"../ssa3_tests/stage5/test5_2_O1_L2_8.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_12.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_16.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_2.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_24.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_3.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_32.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_4.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_48.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_6.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_64.json",
+		"../ssa3_tests/stage5/test5_2_O2_L2_8.json"
+	]
+}
+

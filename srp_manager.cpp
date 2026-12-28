@@ -124,7 +124,8 @@ void SRPManager::launchJob(Satellite& sat, const Time& time)
 		bench.first_iteration = false;
 	}
 
-	srp_calculated = steps_to_calculate - 1;
+	srp_calculated = std::max(1, steps_to_calculate); // в такой формулировке just_first_iteration не работает и всегда включено
+	// но это не страшно, потому что его всегда можно иметь включённым
 
 	// call to this function means that there is hdf5_file -> init happened (as well as warm-up)
 	// SRPEngine engine(sat.getHdfFile());

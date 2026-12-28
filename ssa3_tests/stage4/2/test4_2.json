@@ -1,0 +1,10 @@
+{
+	"filenames":
+	[
+		"../ssa3_tests/stage4/2/test4_O1_L2_no_sun.json",
+		"../ssa3_tests/stage4/2/test4_O2_L2_no_sun.json",
+		"../ssa3_tests/stage4/2/test4_O3_L2_no_sun.json",
+		"../ssa3_tests/stage4/2/test4_O4_L2_no_sun.json",
+		"../ssa3_tests/stage4/2/test4_O1_L1_no_sun.json"
+	]
+}

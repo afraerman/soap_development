@@ -359,10 +359,10 @@ void Integrator::integrate(std::string savefilename)
 
 			// final step to match interval
 			if (elapsed_time + h > interval) h = interval - elapsed_time;
-			if (!var_sat1.getHdfFile().empty())
-			{
-				SRPManager::launchJob(var_sat1, var_time1);
-			}
+			// if (!var_sat1.getHdfFile().empty())
+			// {
+			// 	SRPManager::launchJob(var_sat1, var_time1);
+			// }
 			
 			integrationMethod(var_sat1, var_time1, h, from_the_start);
 			var_sat1.update();
@@ -383,10 +383,10 @@ void Integrator::integrate(std::string savefilename)
 
 			for (int i = 0; i < 2; i++)
 			{
-				if (!var_sat2.getHdfFile().empty())
-				{
-					SRPManager::launchJob(var_sat2, var_time2);
-				}
+				// if (!var_sat2.getHdfFile().empty())
+				// {
+				// 	SRPManager::launchJob(var_sat2, var_time2);
+				// }
 				integrationMethod(var_sat2, var_time2, h, from_the_start);
 				var_sat2.update();
 				if (integration_error)
@@ -410,10 +410,10 @@ void Integrator::integrate(std::string savefilename)
 				var_sat1 = *satellite;
 				var_time1 = *time;
 				from_the_start = true;
-				if ((Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) && !var_sat1.getHdfFile().empty())
-				{
-					SRPManager::launchJob(var_sat1, var_time1);
-				}
+				// if ((Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) && !var_sat1.getHdfFile().empty())
+				// {
+				// 	SRPManager::launchJob(var_sat1, var_time1);
+				// }
 				integrationMethod(var_sat1, var_time1, h, from_the_start);
 				var_sat1.update();
 				if (integration_error)
@@ -434,10 +434,10 @@ void Integrator::integrate(std::string savefilename)
 				
 				for (int i = 0; i < 2; i++)
 				{
-					if (!var_sat2.getHdfFile().empty())
-					{
-						SRPManager::launchJob(var_sat2, var_time2);
-					}
+					// if (!var_sat2.getHdfFile().empty())
+					// {
+					// 	SRPManager::launchJob(var_sat2, var_time2);
+					// }
 					integrationMethod(var_sat2, var_time2, h, from_the_start);
 					var_sat2.update();
 					if (integration_error)
@@ -520,10 +520,10 @@ void Integrator::integrate(std::string savefilename)
 			}
 			
 			if (elapsed_time + h > interval) h = interval - elapsed_time;
-			if ((Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) && !satellite->getHdfFile().empty())
-			{
-				SRPManager::launchJob(*satellite, *time);
-			}
+			// if ((Forces::account_for_solar_pressure || Torques::account_for_solar_pressure) && !satellite->getHdfFile().empty())
+			// {
+			// 	SRPManager::launchJob(*satellite, *time);
+			// }
 			
 			integrationMethod(*satellite, *time, h, from_the_start);
 			satellite->update();

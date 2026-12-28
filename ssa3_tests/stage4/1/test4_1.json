@@ -1,0 +1,25 @@
+{
+	"filenames":
+	[
+		"../ssa3_tests/stage4/1/test4_O1_L2_F0.json",
+		"../ssa3_tests/stage4/1/test4_O1_L2_F1.json",
+		"../ssa3_tests/stage4/1/test4_O1_L2_F2.json",
+		"../ssa3_tests/stage4/1/test4_O1_L2_F3.json",
+		"../ssa3_tests/stage4/1/test4_O2_L2_F0.json",
+		"../ssa3_tests/stage4/1/test4_O2_L2_F1.json",
+		"../ssa3_tests/stage4/1/test4_O2_L2_F2.json",
+		"../ssa3_tests/stage4/1/test4_O2_L2_F3.json",
+		"../ssa3_tests/stage4/1/test4_O3_L2_F0.json",
+		"../ssa3_tests/stage4/1/test4_O3_L2_F1.json",
+		"../ssa3_tests/stage4/1/test4_O3_L2_F2.json",
+		"../ssa3_tests/stage4/1/test4_O3_L2_F3.json",
+		"../ssa3_tests/stage4/1/test4_O4_L2_F0.json",
+		"../ssa3_tests/stage4/1/test4_O4_L2_F1.json",
+		"../ssa3_tests/stage4/1/test4_O4_L2_F2.json",
+		"../ssa3_tests/stage4/1/test4_O4_L2_F3.json",
+		"../ssa3_tests/stage4/1/test4_O1_L1_F0.json",
+		"../ssa3_tests/stage4/1/test4_O1_L1_F1.json",
+		"../ssa3_tests/stage4/1/test4_O1_L1_F2.json",
+		"../ssa3_tests/stage4/1/test4_O1_L1_F3.json"
+	]
+}

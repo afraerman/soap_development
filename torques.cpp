@@ -496,6 +496,12 @@ PositionVector Torques::allTorques(Satellite& sat, const Time& time)
 	Forces::setSolarPressureCalculated(false);
 	
 	torques[0] = 0.0; torques[1] = 0.0; torques[2] = 0.0;
+
+	if (account_for_solar_pressure && !sat.getHdfFile().empty())
+	{
+		SRPManager::launchJob(sat, time);
+	}
+
 	//std::cout << "===============================" << std::endl;
 	if (account_for_earth_torque) earth_torque(sat, time);
 	//std::cout << torques << std::endl;
