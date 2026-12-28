@@ -100,10 +100,10 @@
   },
   "filenames": {
   "input": {
-    "files_dir": "/media/alexey/Disk1/GitHub/SOAP2/Files/"
+    "files_dir": "../Files/"
   },
   "output": {
-    "output_dir": "/media/alexey/Disk1/GitHub/soap_development/ssa3_tests"
+    "output_dir": "../out"
     }
   }
 }
